@@ -4,6 +4,9 @@ A clickable mock of one chip in the header of a ChatGPT side pane, shown right a
 
 **Preview:** https://adamdisa.github.io/wix-offer-chip-proposal/
 
+## Working with Claude
+Clone the repo, open it in Claude Code and say: "Open the preview in a browser, show me how it looks, then help me change <what you want>." `AGENTS.md` tells it where things are and how to check its work. To see the finished look first, give it the preview link above and ask for a screenshot. Pushing to `main` updates the preview; on a fork, turn on GitHub Pages for `main`.
+
 ## Six versions
 Switch language and offer type at the top of the page.
 

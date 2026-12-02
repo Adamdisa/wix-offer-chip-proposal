@@ -25,7 +25,7 @@ Clicking the offer text opens the terms popover. The close button removes the ba
 Review feedback was: collapse the buttons next to Dashboard, drop the Dashboard icon, add a border to the box.
 - Refresh and Open in new tab moved into a "..." menu (the compact pane already works this way). The menu opens on click and on keyboard, Esc closes it and returns focus to the "..." button.
 - Dashboard is a plain text button with no icon.
-- The banner has a 1 px border (`#8f9be6`). "The box" was read as the banner.
+- The banner has a 1 px navy border (45% opacity, clearly visible on the gradient). "The box" was read as the banner.
 - Dashboard is **not** hidden behind hover: hover does not exist on touch and is easy to miss, and Dashboard is the main way back to the site.
 
 ## Run it locally

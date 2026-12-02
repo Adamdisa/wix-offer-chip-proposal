@@ -1,6 +1,6 @@
 /* Offer banner mock. Page chrome first, then the pane header and banner (sizes scale with --u). */
 @import url("https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700&display=swap");
-:root{--bg:#f4f4f6;--ink:#0d0d0d;--mut:#5d5d66;--navy:#101585;--link:#282d94;--link-h:#6469c9;--bd:#8f9be6;--blue:#1f6cf2}
+:root{--bg:#f4f4f6;--ink:#0d0d0d;--mut:#5d5d66;--navy:#101585;--link:#282d94;--link-h:#6469c9;--bd:rgba(16,21,133,.45);--blue:#1f6cf2}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1b20;--ink:#f2f2f5;--mut:#a9a9b3;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#1b1b20;--ink:#f2f2f5;--mut:#a9a9b3;color-scheme:dark}
 *{box-sizing:border-box}

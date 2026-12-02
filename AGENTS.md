@@ -27,4 +27,5 @@ This repo is a clickable mock of the offer banner under a ChatGPT pane header (w
 - Do not claim an offer is live or eligible for any site type: the README lists what is not verified.
 
 ## Publish a change
+After you edit `chip.css`, `chip.js` or `copy.js`, bump the `?v=` number on their links in `index.html` and `states.html`: GitHub Pages caches files for 10 minutes and a stale file next to a new one breaks the page.
 Push to `main`. GitHub Pages redeploys the preview in about a minute. On a fork, turn on Pages for the `main` branch to get your own preview link.

@@ -1,49 +1,60 @@
-# Offer chip proposal
+# Offer banner proposal
 
-A clickable mock of one chip in the header of a ChatGPT side pane, shown right after a Wix site is created. The chip joins the domain message ("flourandfold.us is available!") with a plan offer. Built so the UX team can iterate on the UI and the words.
+A clickable mock of the offer banner under the header of a ChatGPT side pane, shown right after a Wix site is created. Built so the UX team can iterate on the UI and the words. It follows the final design: a full-width periwinkle banner under the header, with the domain message kept in the header.
 
-**Preview:** https://adamdisa.github.io/wix-offer-chip-proposal/
+**Preview:** https://adamdisa.github.io/wix-offer-chip-proposal/ (states side by side: https://adamdisa.github.io/wix-offer-chip-proposal/states.html)
 
-## Working with Claude
-Clone the repo, open it in Claude Code and say: "Open the preview in a browser, show me how it looks, then help me change <what you want>." `AGENTS.md` tells it where things are and how to check its work. To see the finished look first, give it the preview link above and ask for a screenshot. Pushing to `main` updates the preview; on a fork, turn on GitHub Pages for `main`.
+## What it shows
+- **Header:** site name, domain with a swap icon ("Suggest another name" tooltip on hover), "is available!", a "Connect domain" link, a Dashboard button and a "..." menu.
+- **Banner:** the offer text, a running timer, a button, a close button, a 1 px border.
+- **Compact pane (424 px):** name hidden, domain and "Connect domain" on the left, "..." then Dashboard on the right, banner button reads "Upgrade".
+- **Six versions:** Harmony or Studio wording, each for a free-domain-only offer, a seasonal sale or a personal sale. Switch them at the top.
 
-## Six versions
-Switch language and offer type at the top of the page.
-
-| | Wide chip | Button | Timer |
+| | Banner text | Button | Timer |
 |---|---|---|---|
-| Harmony, free domain only | Free domain with a Premium plan | Upgrade | none |
-| Harmony, seasonal | 50% OFF + free domain | Get 50% OFF | counts to the sale end date (2d 04:12:40, then hh:mm:ss in the last day) |
-| Harmony, personal | Welcome gift: 50% OFF + free domain | Get 50% OFF | 24 hours |
-| Studio, free domain only | Free custom domain for 1 year | Upgrade Now | none |
-| Studio, seasonal | 50% off + free domain | Get 50% Off | as Harmony |
-| Studio, personal | Welcome gift: 50% off + free domain | Get 50% Off | 24 hours |
+| Harmony, free domain only | Get a free custom domain for 1 year and accept payments when you upgrade | Upgrade Now | none |
+| Harmony, seasonal | 50% OFF Premium plan + free domain | Upgrade Now | counts to the sale end date (2d 04:10:27, then hh:mm:ss in the last day) |
+| Harmony, personal | Welcome gift: 50% OFF Premium plan + free domain | Upgrade Now | 24 hours |
+| Studio, free domain only | Get a free custom domain for 1 year and accept payments on a Studio plan | Upgrade Now | none |
+| Studio, seasonal | 50% OFF Studio plan + free domain | Upgrade Now | as Harmony |
+| Studio, personal | Welcome gift: 50% OFF Studio plan + free domain | Upgrade Now | 24 hours |
 
-Narrow pane: the chip drops "is available!" and the timer (the popover keeps the timer) and shortens its text. Clicking the offer text opens the terms popover. × removes the offer half and leaves the domain pill. Reset restarts the timer.
+Clicking the offer text opens the terms popover. The close button removes the banner and leaves the header.
+
+## Header changes in this version
+Review feedback was: collapse the buttons next to Dashboard, drop the Dashboard icon, add a border to the box.
+- Refresh and Open in new tab moved into a "..." menu (the compact pane already works this way). The menu opens on click and on keyboard, Esc closes it and returns focus to the "..." button.
+- Dashboard is a plain text button with no icon.
+- The banner has a 1 px border (`#8f9be6`). "The box" was read as the banner.
+- Dashboard is **not** hidden behind hover: hover does not exist on touch and is easy to miss, and Dashboard is the main way back to the site.
 
 ## Run it locally
-Open `index.html`. No install and no server.
+Open `index.html`. No install and no server (fonts load from Google Fonts when online).
 
 ## Files
 | File | What to change |
 |---|---|
-| `copy.js` | **All the copy**: chip text, narrow text, button, popover title and bullets, terms, timer start. The header comment explains each field. |
-| `chip.css` | Look: Studio chip `.offerchip .oc-offer` (purple `#3b1d8f`), Harmony chip `.offerchip.harmony .oc-offer` (navy `#101585`), domain half `.oc-avail`, popover `.oc-pop`. |
-| `chip.js` | Rendering, timer, popover, switches. |
-| `index.html` | The page. |
-| `context.jpg` | A ChatGPT screenshot behind the chip (browser bar covered). The chip is drawn over the pane header at about x 1265, y 226 on a 2000 px stage. |
+| `copy.js` | **All the copy**: banner text, buttons, popover title and bullets, terms, timer start. The header comment explains each field. |
+| `chip.css` | Look. Sizes scale with `--u` (1.19 on the large pane, 1 on the compact pane). Banner `.bnr`, header `.hdr`, menu `.menu`, popover `.pop`. Colours: gradient `#e5def8` to `#a9baff`, navy `#101585`, link `#282d94` (hover `#6469c9`), button gradient white to `#ceff7e`. |
+| `chip.js` | Rendering, timer, popover, menu, switches. |
+| `index.html` | The interactive page. |
+| `states.html` | Every state laid out for review (also used for the Figma capture). |
+| `context.jpg` | A ChatGPT screenshot behind the banner (browser bar covered). The pane header is drawn over it at x 641, y 201 on a 2000 px stage. |
 
 ## Measured
-In a 1,343 px pane the wide chip is 711 to 860 px, with at least about 55 px free on each side. In a 760 px pane the narrow chip is 440 to 570 px, with 31 to 95 px free before the Dashboard button; Harmony seasonal narrow is the tightest (31 px). No breakpoint between wide and narrow is defined yet. By calculation the wide chip collides with the header below about 1,100 px (not tested).
+Large pane (1,342 px wide): banner 52 px high, header 61 px. Compact pane (424 px): the Harmony seasonal text fits on one line next to the button; the longer free-domain texts wrap to two lines.
 
 ## Open questions
 1. Personal offer length: 24 hours is used here; confirm the real number.
 2. Whether sites created in ChatGPT or Claude qualify for the free domain and for the Studio sale.
 3. The timer's end time must come from the real offer. If it restarts on reload, it is false urgency.
 4. What the button opens (assumed: plan picker with the offer applied).
-5. The chip names one domain while the chat card offers three. Should the chip follow the user's pick?
-6. Colour: Harmony navy and Studio purple here; confirm the premium action colour with design.
-7. The percentage varies by offer; do not hard-code 50%.
+5. Domain in the header: the chat card offers three domains and the header names the first. Should it follow the user's pick?
+6. The percentage varies by offer; do not hard-code 50%.
+7. "Upgrade Now" is used for every version, as in the design. An earlier review preferred "Get 50% OFF" for Harmony sales.
 
 ## Accessibility notes
-Targets are 36, 32 and 28 px (offer text, button, close). Contrast passes (white on purple 11.9:1). Keyboard order: offer text, button, close; Enter opens the terms and Esc closes them. In this mock Esc drops focus to the page because it re-renders; a real build should keep focus on the trigger. The popover is marked `role="dialog"` but focus is not moved into it; a plain disclosure region is better. The offer button's spoken name includes the time left, so it must update as the timer runs. No screen reader test was done.
+Targets are 26 px or more (banner buttons) and 32 px (menu button). Keyboard order: domain controls, Dashboard, menu, offer text, banner button, close; Enter opens the popover and menu, Esc closes them and returns focus. The offer button's spoken name includes the time left, so it must update as the timer runs. The tooltip shows on hover and keyboard focus. The "..." menu items are reached with Tab; arrow-key navigation inside the menu is not built. No screen reader test was done.
+
+## Working with Claude
+Clone the repo, open it in Claude Code and say: "Open the preview in a browser, show me how it looks, then help me change <what you want>." `AGENTS.md` tells it where things are and how to check its work.

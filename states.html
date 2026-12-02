@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offer banner states</title>
+<link rel="stylesheet" href="chip.css">
+<style>body{background:#f4f4f6}.st{padding:24px;display:grid;gap:26px;width:1180px}.st h1{margin:0;font:600 22px -apple-system,Helvetica,Arial}.blk .l{font:600 14px -apple-system,Helvetica,Arial;margin:0 0 2px}.blk .n{font:400 13px -apple-system,Helvetica,Arial;color:#555;margin:0 0 8px}.box{background:#fff;width:1128px;padding-bottom:6px}.box.c{width:424px}.pad{height:225px}.padm{height:96px}</style>
+</head><body class="plain">
+<div class="st" id="st"></div>
+<script src="copy.js"></script>
+<script src="chip.js"></script>
+<script>
+(function(){
+  var B=OfferBanner, st=document.getElementById('st');
+  function o(l,t,x){var r={lang:l,typ:t,left:{free:0,sea:2*86400+4*3600+10*60+27,per:23*3600+59*60+40}[t],name:'Flour & Fold',domain:'flourandfold.us'};for(var k in x)r[k]=x[k];return r}
+  var items=[
+   ['1 · Desktop, Harmony seasonal sale','Header: domain with swap icon, "is available!", Connect domain link, Dashboard button (no icon), "..." menu. Banner: the offer, running timer, button, close, 1 px border.',['H','sea',{}],''],
+   ['2 · "..." menu open','Refresh preview and Open in new tab live in the menu. Esc closes it and returns focus to the "..." button.',['H','sea',{menu:true}],'padm'],
+   ['3 · Offer text clicked: terms popover','The offer text and timer open the terms. Esc or a click outside closes them.',['H','sea',{pop:true}],'pad'],
+   ['4a · Header hover: default','',['H','sea',{}],'hdr'],
+   ['4b · Hover on the swap icon: tooltip "Suggest another name"','',['H','sea',{hover:'icon'}],'hdrt'],
+   ['4c · Hover on the domain','',['H','sea',{hover:'dom'}],'hdr'],
+   ['4d · Hover on Connect domain','',['H','sea',{hover:'link'}],'hdr'],
+   ['5 · Harmony personal sale','"Welcome gift", 24 hour timer.',['H','per',{}],''],
+   ['6 · Harmony free domain only','No timer: there is no deadline.',['H','free',{}],''],
+   ['7 · Studio seasonal sale','',['S','sea',{}],''],
+   ['8 · Studio personal sale','',['S','per',{}],''],
+   ['9 · Studio free domain only','',['S','free',{}],''],
+   ['10 · Offer dismissed','The banner goes; the domain header stays.',['H','sea',{gone:true}],'']
+  ];
+  var h='<h1>Offer banner: states</h1>';
+  items.forEach(function(it){
+    var a=it[2];var html=B.paneHtml('s',o(a[0],a[1],a[2]));
+    if(it[3]==='hdr'||it[3]==='hdrt'){html=html.replace(/<div class="bnr"[\s\S]*<\/div><\/div>$/,'</div>');}
+    h+='<div class="blk"><p class="l">'+it[0]+'</p>'+(it[1]?'<p class="n">'+it[1]+'</p>':'')+'<div class="box"'+(it[3]==='hdrt'?' style="padding-top:44px"':'')+'>'+html+(it[3]==='pad'||it[3]==='padm'?'<div class="'+it[3]+'"></div>':'')+(it[3]==='hdrt'?'':'')+'</div></div>';
+  });
+  h+='<div class="blk"><p class="l">11 · Compact pane (424 px): Harmony seasonal</p><p class="n">Domain and Connect domain on the left, "..." then Dashboard on the right, banner button reads Upgrade.</p><div class="box c">'+B.paneHtml('c',o('H','sea',{cmp:true}))+'</div></div>';
+  h+='<div class="blk"><p class="l">12 · Compact pane: Studio free domain only</p><div class="box c">'+B.paneHtml('c',o('S','free',{cmp:true}))+'</div></div>';
+  st.innerHTML=h;
+})();
+</script></body></html>

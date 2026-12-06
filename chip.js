@@ -14,24 +14,27 @@
     if (typ === 'per') return p(Math.floor(left / 3600)) + ':' + p(Math.floor(left % 3600 / 60)) + ':' + p(left % 60);
     return d > 0 ? d + 'd ' + t : t;
   }
-  /* o: {lang, typ, left, gone, pop, menu, cmp, hover, name, domain} */
+  /* o: {lang, typ, left, gone, pop, menu, mode ('auto'|'col'|'all'), hover, name, domain} */
   function paneHtml(id, o) {
     var c = C[o.lang][o.typ], tm = c.tm > 0, off = o.gone || (tm && o.left <= 0), time = tm ? fmt(o.left, o.typ) : '';
-    var tl = tm ? '<time data-t>' + time + '</time>' : '';
-    var h = '<div class="pane' + (o.cmp ? ' cmp' : '') + (off ? ' nobnr' : '') + (o.hover ? ' hv-' + o.hover : '') + '" data-id="' + id + '">';
+    var tl = tm ? '<time data-tm>' + time + '</time>' : '';
+    var mode = o.mode || 'auto';
+    var h = '<div class="pane m-' + mode + (off ? ' nobnr' : '') + (o.hover ? ' hv-' + o.hover : '') + '" data-id="' + id + '">';
     h += '<div class="hdr"><span class="nm">' + o.name + '</span><span class="mid">' +
-      '<button class="sw" data-act="mock" aria-label="Suggest another name">' + ICON.swap + '<span class="tip" role="tooltip">Suggest another name</span></button>' +
-      '<button class="dom" data-act="mock">' + o.domain + '</button><span class="avl">is available!</span>' +
-      '<button class="lnk" data-act="mock">Connect domain</button></span>' +
-      '<span class="acts"><button class="dashb" data-act="mock">Dashboard</button>' +
-      '<button class="more" data-act="menu" aria-label="More actions" aria-haspopup="menu" aria-expanded="' + !!o.menu + '">' + ICON.dots + '</button>' +
-      (o.menu ? '<div class="menu" role="menu"><button role="menuitem" data-act="mock">' + ICON.refresh + 'Refresh preview</button><button role="menuitem" data-act="mock">' + ICON.ext + 'Open in new tab</button></div>' : '') +
-      '</span></div>';
+      '<button class="sw" data-act="mock" data-msg="Suggests another domain name (mock)" aria-label="Suggest another name">' + ICON.swap + '<span class="tip" role="tooltip">Suggest another name</span></button>' +
+      '<button class="dom" data-act="mock" data-msg="Opens the domain (mock)">' + o.domain + '</button><span class="avl">is available!</span>' +
+      '<button class="lnk" data-act="mock" data-msg="Opens Connect domain (mock)">Connect domain</button></span>' +
+      '<span class="acts"><button class="dashb" data-act="mock" data-msg="Opens the Wix dashboard (mock)">Dashboard</button>' +
+      '<span class="xtra"><button class="ib" data-act="mock" data-msg="Refreshes the preview (mock)" aria-label="Refresh preview">' + ICON.refresh + '<span class="tip" role="tooltip">Refresh preview</span></button>' +
+      '<button class="ib" data-act="mock" data-msg="Opens the site in a new tab (mock)" aria-label="Open in new tab">' + ICON.ext + '<span class="tip" role="tooltip">Open in new tab</span></button></span>' +
+      '<span class="more-wrap"><button class="more" data-act="menu" aria-label="More actions" aria-haspopup="menu" aria-expanded="' + !!o.menu + '">' + ICON.dots + (o.menu ? '' : '<span class="tip" role="tooltip">More actions</span>') + '</button>' +
+      (o.menu ? '<div class="menu" role="menu"><button role="menuitem" data-act="mock" data-msg="Refreshes the preview (mock)">' + ICON.refresh + 'Refresh preview</button><button role="menuitem" data-act="mock" data-msg="Opens the site in a new tab (mock)">' + ICON.ext + 'Open in new tab</button></div>' : '') +
+      '</span></span></div>';
     if (!off) {
       h += '<div class="bnr" role="region" aria-label="Wix plan offer">' +
         '<button class="bi" data-act="pop" aria-expanded="' + !!o.pop + '" aria-label="' + c.t + (tm ? '. Ends in ' + time : '') + '. Show terms"><span>' + c.t + '</span>' +
-        (tm ? '<span class="dot" aria-hidden="true">&middot;</span><time data-t role="timer">' + time + '</time>' : '') + '</button>' +
-        '<button class="bu" data-act="save">' + (o.cmp ? c.cn : c.c) + '</button>' +
+        (tm ? '<span class="dot" aria-hidden="true">&middot;</span><time data-tm role="timer">' + time + '</time>' : '') + '</button>' +
+        '<button class="bu" data-act="save"><span class="l">' + c.c + '</span><span class="s">' + c.cn + '</span></button>' +
         '<button class="bx" data-act="dismiss" aria-label="Dismiss offer">' + ICON.x + '</button>';
       if (o.pop) {
         h += '<div class="pop" role="region" aria-label="Offer terms"><b>' + c.pt + '</b>';
@@ -46,44 +49,64 @@
   window.OfferBanner = { paneHtml: paneHtml, fmt: fmt };
 
   /* ---- interactive page ---- */
-  var pw = document.getElementById('pane-w'), pn = document.getElementById('pane-n');
+  var pw = document.getElementById('pane-w'), pc = document.getElementById('pane-c'), pn = document.getElementById('pane-n');
   if (!pw) return;
-  var S = { lang: 'H', typ: 'sea', left: START.sea, gone: false, pop: {}, menu: {} };
-  function opts(id, cmp) { return { lang: S.lang, typ: S.typ, left: S.left, gone: S.gone, pop: S.pop[id], menu: S.menu[id], cmp: cmp, name: 'Flour & Fold', domain: 'flourandfold.us' }; }
+  var S = { ctx: 'chat', lang: 'H', typ: 'sea', mode: 'auto', w: 787, left: START.sea, gone: false, pop: {}, menu: {} };
+  function mainId() { return S.ctx === 'side' ? 'w' : 'c'; }
+  function opts(id) {
+    var main = id === mainId();
+    return { lang: S.lang, typ: S.typ, left: S.left, gone: S.gone, pop: S.pop[id], menu: S.menu[id] || (main && S.mode === 'menu'), mode: main ? (S.mode === 'menu' ? 'col' : S.mode) : 'auto', name: 'Flour & Fold', domain: 'flourandfold.us' };
+  }
+  function closeAll() { S.pop = {}; S.menu = {}; if (S.mode === 'menu') S.mode = 'col'; }
   function draw() {
-    var a = document.activeElement, key = a && a.closest && a.closest('[data-id]') ? a.closest('[data-id]').dataset.id + '|' + (a.dataset.act || a.className) : null;
-    pw.innerHTML = paneHtml('w', opts('w', false));
-    pn.innerHTML = paneHtml('n', opts('n', true));
+    var a = document.activeElement, box = a && a.closest ? a.closest('[data-id]') : null, key = box ? box.dataset.id + '|' + (a.dataset.act || a.className) : null;
+    document.getElementById('ctx-side').hidden = S.ctx !== 'side';
+    document.getElementById('ctx-chat').hidden = S.ctx !== 'chat';
+    document.getElementById('wctl').hidden = S.ctx !== 'chat';
+    document.getElementById('chatstage').style.setProperty('--cw', S.w + 'px');
+    document.getElementById('wv').textContent = S.w + ' px';
+    if (S.ctx === 'side') pw.innerHTML = paneHtml('w', opts('w')); else pc.innerHTML = paneHtml('c', opts('c'));
+    pn.innerHTML = paneHtml('n', opts('n'));
+    sync();
     if (key) { var kid = key.split('|'); var el = document.querySelector('[data-id="' + kid[0] + '"] [data-act="' + kid[1] + '"]'); if (el) el.focus(); }
   }
-  function closeAll() { S.pop = {}; S.menu = {}; }
   document.addEventListener('click', function (e) {
+    if (e.target.closest('.top')) return;
     var b = e.target.closest('[data-act]'), box = e.target.closest('[data-id]');
-    if (!b || !box) { if (S.pop.w || S.pop.n || S.menu.w || S.menu.n) { closeAll(); draw(); } return; }
+    if (!b || !box) { if (S.pop.w || S.pop.c || S.pop.n || S.menu.w || S.menu.c || S.menu.n || S.mode === 'menu') { closeAll(); draw(); } return; }
     var id = box.dataset.id, act = b.dataset.act;
     if (act === 'pop') { var v = !S.pop[id]; closeAll(); S.pop[id] = v; }
-    else if (act === 'menu') { var m = !S.menu[id]; closeAll(); S.menu[id] = m; }
+    else if (act === 'menu') { var m = !(S.menu[id] || (id === mainId() && S.mode === 'menu')); closeAll(); S.menu[id] = m; }
     else if (act === 'dismiss') { S.gone = true; closeAll(); }
-    else { closeAll(); if (act === 'save') toast('Opens the plan picker with the offer applied (mock)'); }
+    else { closeAll(); toast(act === 'save' ? 'Opens the plan picker with the offer applied (mock)' : (b.dataset.msg || 'Mock')); }
     draw();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && (S.pop.w || S.pop.n || S.menu.w || S.menu.n)) { var id = S.pop.w || S.menu.w ? 'w' : 'n', act = (S.pop[id] ? 'pop' : 'menu'); closeAll(); draw(); var el = document.querySelector('[data-id="' + id + '"] [data-act="' + act + '"]'); if (el) el.focus(); }
+    if (e.key !== 'Escape') return;
+    var id = null, act = null;
+    ['w', 'c', 'n'].forEach(function (k) { if (id) return; if (S.pop[k]) { id = k; act = 'pop'; } else if (S.menu[k] || (k === mainId() && S.mode === 'menu')) { id = k; act = 'menu'; } });
+    if (!id) return;
+    closeAll(); draw(); var el = document.querySelector('[data-id="' + id + '"] [data-act="' + act + '"]'); if (el) el.focus();
   });
-  function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.style.display = 'block'; setTimeout(function () { el.style.display = 'none'; }, 2500); }
+  function toast(t) { var el = document.getElementById('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { el.style.display = 'none'; }, 2200); }
   setInterval(function () {
     if (C[S.lang][S.typ].tm && S.left > 0) {
       S.left--; if (S.left === 0) draw();
-      else [].forEach.call(document.querySelectorAll('[data-t]'), function (e) { e.textContent = fmt(S.left, S.typ); });
+      else [].forEach.call(document.querySelectorAll('[data-tm]'), function (e) { e.textContent = fmt(S.left, S.typ); });
     }
   }, 1000);
   function sync() {
+    [].forEach.call(document.querySelectorAll('[data-cx]'), function (x) { x.setAttribute('aria-pressed', x.dataset.cx === S.ctx); });
     [].forEach.call(document.querySelectorAll('[data-l]'), function (x) { x.setAttribute('aria-pressed', x.dataset.l === S.lang); });
     [].forEach.call(document.querySelectorAll('[data-ty]'), function (x) { x.setAttribute('aria-pressed', x.dataset.ty === S.typ); });
+    [].forEach.call(document.querySelectorAll('[data-m]'), function (x) { x.setAttribute('aria-pressed', x.dataset.m === S.mode); });
   }
-  [].forEach.call(document.querySelectorAll('[data-l]'), function (b) { b.onclick = function () { S.lang = b.dataset.l; closeAll(); sync(); draw(); }; });
-  [].forEach.call(document.querySelectorAll('[data-ty]'), function (b) { b.onclick = function () { S.typ = b.dataset.ty; S.left = START[S.typ]; S.gone = false; closeAll(); sync(); draw(); }; });
+  [].forEach.call(document.querySelectorAll('[data-cx]'), function (b) { b.onclick = function () { S.ctx = b.dataset.cx; closeAll(); draw(); fit(); }; });
+  [].forEach.call(document.querySelectorAll('[data-l]'), function (b) { b.onclick = function () { S.lang = b.dataset.l; closeAll(); draw(); }; });
+  [].forEach.call(document.querySelectorAll('[data-ty]'), function (b) { b.onclick = function () { S.typ = b.dataset.ty; S.left = START[S.typ]; S.gone = false; closeAll(); draw(); }; });
+  [].forEach.call(document.querySelectorAll('[data-m]'), function (b) { b.onclick = function () { S.pop = {}; S.menu = {}; S.mode = b.dataset.m; draw(); }; });
+  document.getElementById('cw').oninput = function () { S.w = +this.value; closeAll(); draw(); };
   document.getElementById('reset').onclick = function () { S.left = START[S.typ]; S.gone = false; closeAll(); draw(); };
   function fit() { var w = document.getElementById('wrap'), s = Math.min(1, w.clientWidth / 2000), st = document.getElementById('stage'); st.style.transform = 'scale(' + s + ')'; w.style.height = (1160 * s) + 'px'; }
-  addEventListener('resize', fit); fit(); sync(); draw();
+  addEventListener('resize', fit); fit(); draw();
 })();

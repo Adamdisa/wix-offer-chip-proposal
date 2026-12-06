@@ -26,7 +26,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,
 .pane{--u:1;--hf:calc(14px*var(--u));container-type:inline-size;position:relative;width:100%;font-family:"Wix Madefor Display",-apple-system,"Helvetica Neue",Arial,sans-serif;color:#0d0d0d;background:#fff}
 .pane button{font:inherit;color:inherit;cursor:pointer}
 .pane button:focus-visible,.pane a:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:6px}
-.hdr{position:relative;display:flex;align-items:center;gap:calc(10px*var(--u));height:calc(51px*var(--u));padding:0 calc(14px*var(--u)) 0 calc(16px*var(--u));background:#fff;border-bottom:1px solid #e5e5e5;font-size:var(--hf)}
+.hdr{position:relative;z-index:60;display:flex;align-items:center;gap:calc(10px*var(--u));height:calc(51px*var(--u));padding:0 calc(14px*var(--u)) 0 calc(16px*var(--u));background:#fff;border-bottom:1px solid #e5e5e5;font-size:var(--hf)}
 .hdr .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(170px*var(--u));flex:0 1 auto;min-width:0}
 .hdr .mid{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:calc(6px*var(--u));white-space:nowrap;min-width:0}
 .hdr .sw{position:relative;display:grid;place-items:center;width:calc(24px*var(--u));height:calc(24px*var(--u));border:0;background:none;border-radius:6px;padding:0}

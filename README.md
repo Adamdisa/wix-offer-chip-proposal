@@ -23,10 +23,10 @@ Clicking the offer text opens the terms popover. The close button removes the ba
 
 ## Header buttons
 Decisions from design review:
-- The "..." button stays on the **right** of Dashboard, always. It never moves to the left.
+- The secondary buttons and the "..." button sit on the **left** of Dashboard; Dashboard (black) is always the rightmost button.
 - The secondary buttons are **not always collapsed**. They collapse for responsiveness only:
-  - container 720 px or wider: Dashboard + Refresh preview + Open in new tab, all exposed;
-  - 520 to 719 px: the two icon buttons go into the "..." menu (Refresh preview, Open in new tab);
+  - container 720 px or wider: Refresh preview + Open in new tab + Dashboard, all exposed;
+  - 520 to 719 px: the two icon buttons go into the "..." menu (Refresh preview, Open in new tab), still left of Dashboard;
   - below 520 px (compact): the name, swap icon and "is available!" also go, and the banner button reads "Upgrade".
 - Dashboard is the black button from the new Harmony theme (`#151414`, 6 px radius, 30 px high). It is never hidden behind hover: there is no hover on touch.
 - The "..." menu opens on click or keyboard. Esc, a click outside, picking an item or clicking "..." again closes it. Hover-out does not.

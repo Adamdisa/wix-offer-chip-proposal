@@ -24,12 +24,12 @@
       '<button class="sw" data-act="mock" data-msg="Suggests another domain name (mock)" aria-label="Suggest another name">' + ICON.swap + '<span class="tip" role="tooltip">Suggest another name</span></button>' +
       '<button class="dom" data-act="mock" data-msg="Opens the domain (mock)">' + o.domain + '</button><span class="avl">is available!</span>' +
       '<button class="lnk" data-act="mock" data-msg="Opens Connect domain (mock)">Connect domain</button></span>' +
-      '<span class="acts"><button class="dashb" data-act="mock" data-msg="Opens the Wix dashboard (mock)">Dashboard</button>' +
+      '<span class="acts">' +
       '<span class="xtra"><button class="ib" data-act="mock" data-msg="Refreshes the preview (mock)" aria-label="Refresh preview">' + ICON.refresh + '<span class="tip" role="tooltip">Refresh preview</span></button>' +
       '<button class="ib" data-act="mock" data-msg="Opens the site in a new tab (mock)" aria-label="Open in new tab">' + ICON.ext + '<span class="tip" role="tooltip">Open in new tab</span></button></span>' +
       '<span class="more-wrap"><button class="more" data-act="menu" aria-label="More actions" aria-haspopup="menu" aria-expanded="' + !!o.menu + '">' + ICON.dots + (o.menu ? '' : '<span class="tip" role="tooltip">More actions</span>') + '</button>' +
       (o.menu ? '<div class="menu" role="menu"><button role="menuitem" data-act="mock" data-msg="Refreshes the preview (mock)">' + ICON.refresh + 'Refresh preview</button><button role="menuitem" data-act="mock" data-msg="Opens the site in a new tab (mock)">' + ICON.ext + 'Open in new tab</button></div>' : '') +
-      '</span></span></div>';
+      '</span><button class="dashb" data-act="mock" data-msg="Opens the Wix dashboard (mock)">Dashboard</button></span></div>';
     if (!off) {
       h += '<div class="bnr" role="region" aria-label="Wix plan offer">' +
         '<button class="bi" data-act="pop" aria-expanded="' + !!o.pop + '" aria-label="' + c.t + (tm ? '. Ends in ' + time : '') + '. Show terms"><span>' + c.t + '</span>' +

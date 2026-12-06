@@ -21,7 +21,7 @@ This repo is a clickable mock of the offer banner under a ChatGPT pane header (s
 ## Rules
 - Do not hard-code "50%". The percentage varies by offer.
 - Free domain only has no timer on purpose: there is no deadline.
-- Dashboard stays visible and black: do not hide it behind hover (no hover on touch). The "..." button always sits on the right of Dashboard. Refresh and Open in new tab are exposed when the pane is 720 px or wider and collapse into the "..." menu below that; they are not always collapsed.
+- Dashboard stays visible and black: do not hide it behind hover (no hover on touch). The "..." button and the exposed icon buttons sit on the left of Dashboard, which is always the rightmost button. Refresh and Open in new tab are exposed when the pane is 720 px or wider and collapse into the "..." menu below that; they are not always collapsed.
 - Keep the terms line with every offer; the free domain needs a yearly or multi-year plan.
 - `site.jpg` is the site preview inside the chat widget. `context.jpg` is a screenshot with the pane header and banner drawn over it, at x 641, y 201 on a 2000 px stage. If you replace the image, keep its size or move `#pane-w` in `chip.css`.
 - Do not claim an offer is live or eligible for any site type: the README lists what is not verified.

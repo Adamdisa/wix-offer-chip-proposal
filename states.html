@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Offer banner states</title>
-<link rel="stylesheet" href="chip.css?v=6">
+<link rel="stylesheet" href="chip.css?v=7">
 <style>body{background:#f4f4f6}.st{padding:24px;display:grid;gap:26px;width:900px}.st h1{margin:0;font:600 22px -apple-system,Helvetica,Arial}.st h2{margin:8px 0 -10px;font:600 13px -apple-system,Helvetica,Arial;letter-spacing:.06em;text-transform:uppercase;color:#777}.blk .l{font:600 14px -apple-system,Helvetica,Arial;margin:0 0 2px}.blk .n{font:400 13px -apple-system,Helvetica,Arial;color:#555;margin:0 0 8px}.wbox{margin:0;max-width:100%}.pad{height:250px}.padm{height:96px}.padt{height:34px}</style>
 </head><body>
 <div class="st chatw" id="st"></div>
-<script src="copy.js?v=6"></script>
-<script src="chip.js?v=6"></script>
+<script src="copy.js?v=7"></script>
+<script src="chip.js?v=7"></script>
 <script>
 (function(){
   var B=OfferBanner, st=document.getElementById('st');
@@ -17,10 +17,10 @@
   var h='<h1>Offer banner: states</h1>';
   function blk(title,note,inner){h+='<div class="blk"><p class="l">'+title+'</p>'+(note?'<p class="n">'+note+'</p>':'')+inner+'</div>'}
   h+='<h2>Header buttons</h2>';
-  blk('1 · Responsive, 787 px (in chat)','Wide enough: Dashboard plus the refresh and open-in-new-tab buttons, all exposed. Below 720 px they collapse.',box(787,B.paneHtml('a',o('H','sea',{}))));
-  blk('2 · Collapsed','Refresh and open-in-new-tab are behind "..." which sits on the right of Dashboard.',box(787,B.paneHtml('b',o('H','sea',{mode:'col'}))));
+  blk('1 · Responsive, 787 px (in chat)','Wide enough: the refresh and open-in-new-tab buttons, then Dashboard on the right, all exposed. Below 720 px they collapse.',box(787,B.paneHtml('a',o('H','sea',{}))));
+  blk('2 · Collapsed','Refresh and open-in-new-tab are behind "..." which sits on the left of Dashboard.',box(787,B.paneHtml('b',o('H','sea',{mode:'col'}))));
   blk('3 · Collapsed, menu open','Opens on click or keyboard. Esc, a click outside, picking an item or clicking "..." again closes it.',box(787,B.paneHtml('c',o('H','sea',{mode:'col',menu:true})),'padm'));
-  blk('4 · All buttons exposed','Dashboard (black), Refresh preview, Open in new tab. The icon buttons show a tooltip on hover and focus.',box(787,B.paneHtml('d',o('H','sea',{mode:'all'}))));
+  blk('4 · All buttons exposed','Refresh preview, Open in new tab, then Dashboard (black) on the right. The icon buttons show a tooltip on hover and focus.',box(787,B.paneHtml('d',o('H','sea',{mode:'all'}))));
   blk('5 · Responsive, 640 px','Collapsed, full header still fits.',box(640,B.paneHtml('e',o('H','sea',{}))));
   blk('6 · Responsive, 424 px (compact)','Name, swap icon and "is available!" go; the banner button reads Upgrade.',box(424,B.paneHtml('f',o('H','sea',{}))));
   h+='<h2>Offer states (787 px)</h2>';

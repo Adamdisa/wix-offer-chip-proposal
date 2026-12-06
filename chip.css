@@ -79,8 +79,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,
 .ccol{margin:0 auto;padding:26px 0 24px;width:min(var(--cw,787px),calc(100% - 24px))}
 .ccol .gr{color:#6b6b6b;font-size:15px;margin:0 0 18px}.ccol p{margin:0 0 18px;font-size:15.5px;line-height:1.55}.ccol h4{margin:0 0 8px;font-size:15.5px}
 .wbox{border:1px solid var(--bd);border-radius:13px;overflow:hidden;background:#fff;margin:0 0 20px}
-.wh{display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 14px 0 8px;font-size:15px;color:#555}
-.wh .ic{display:flex;gap:8px}.wh .cb{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #e3e3e3;background:#fff;padding:0;box-shadow:0 1px 2px rgba(0,0,0,.06)}.wh .cb svg{width:15px;height:15px;stroke:#111;stroke-width:2}.wh b{font-size:8px;letter-spacing:.02em;color:#000;margin-right:10px}
+.wh{display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 12px 0 8px;font-size:15px;color:#555}
+.wh .ic{display:flex;gap:10px}.wh .cb{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #e6e6e6;background:#fff;padding:0}.wh .cb svg{width:16px;height:16px;stroke:#0d0d0d;stroke-width:2}.wh b{font-size:8px;letter-spacing:.02em;color:#000;margin-right:10px}
 .chatw .pane{--u:1;--hf:12px}
 .chatw .hdr{height:38px;border-bottom:0;padding-right:9px}
 .chatw .bnr{gap:9px}

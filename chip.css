@@ -26,9 +26,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,
 .pane{--u:1;--hf:calc(14px*var(--u));container-type:inline-size;position:relative;width:100%;font-family:"Wix Madefor Display",-apple-system,"Helvetica Neue",Arial,sans-serif;color:#0d0d0d;background:#fff}
 .pane button{font:inherit;color:inherit;cursor:pointer}
 .pane button:focus-visible,.pane a:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:6px}
-.hdr{position:relative;z-index:60;display:flex;align-items:center;gap:calc(10px*var(--u));height:calc(51px*var(--u));padding:0 calc(14px*var(--u)) 0 calc(16px*var(--u));background:#fff;border-bottom:1px solid #e5e5e5;font-size:var(--hf)}
+.hdr{position:relative;z-index:60;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:calc(10px*var(--u));height:calc(51px*var(--u));padding:0 calc(14px*var(--u)) 0 calc(16px*var(--u));background:#fff;border-bottom:1px solid #e5e5e5;font-size:var(--hf)}
 .hdr .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(170px*var(--u));flex:0 1 auto;min-width:0}
-.hdr .mid{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:calc(6px*var(--u));white-space:nowrap;min-width:0}
+.hdr .lft{display:flex;align-items:center;gap:calc(10px*var(--u));min-width:0;justify-self:start}.hdr .dgrp{display:inline-flex;align-items:center;gap:calc(6px*var(--u))}.hdr .mid{display:flex;align-items:center;justify-content:center;gap:calc(6px*var(--u));white-space:nowrap;min-width:0}
 .hdr .sw{position:relative;display:grid;place-items:center;width:calc(24px*var(--u));height:calc(24px*var(--u));border:0;background:none;border-radius:6px;padding:0}
 .hdr .sw svg{width:calc(15px*var(--u));height:calc(15px*var(--u));fill:none;stroke:#111;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .hdr .sw:hover,.hv-icon .sw{background:rgba(40,45,148,.1)}
@@ -41,21 +41,27 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,
 .hdr .avl{font-weight:400}
 .hdr .lnk{font-weight:700;color:var(--link);text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;white-space:nowrap}
 .hdr .lnk:hover,.hv-link .lnk{color:var(--link-h)}
-.acts{display:flex;align-items:center;gap:calc(6px*var(--u));margin-left:auto;flex:none;position:relative}
+.acts{display:flex;align-items:center;gap:calc(6px*var(--u));justify-self:end;flex:none;position:relative}
+.cm{position:relative;display:inline-flex;align-items:center;gap:calc(6px*var(--u));height:calc(30px*var(--u));padding:0 calc(10px*var(--u));border:1px solid #dcdce2;border-radius:6px;background:#fff;font-weight:500;white-space:nowrap;flex:none}
+.cm:hover{background:#f0f0f3}.cm svg{width:calc(16px*var(--u));height:calc(16px*var(--u));fill:none;stroke:var(--black);stroke-width:1.7;stroke-linejoin:round}
+.tip2{left:0;transform:none;white-space:normal;width:calc(190px*var(--u));line-height:1.4;font-weight:400}.tip2 b{display:block;font-weight:600}
+.cm:hover .tip2,.cm:focus-visible .tip2{display:block}
 .dashb{height:calc(30px*var(--u));padding:0 calc(16px*var(--u));border:0;border-radius:6px;background:var(--black);color:#fff!important;font-family:"Wix Madefor Text",-apple-system,Arial,sans-serif;font-weight:600;font-size:var(--hf)}
 .dashb:hover{background:#3a3838}
 .ib,.more{position:relative;display:grid;place-items:center;width:calc(30px*var(--u));height:calc(30px*var(--u));border:0;background:none;border-radius:6px;padding:0}
 .ib:hover,.more:hover,.more[aria-expanded=true]{background:#f0f0f3}
 .ib svg,.more svg{width:calc(18px*var(--u));height:calc(18px*var(--u));fill:none;stroke:var(--black);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .more svg{fill:var(--black);stroke:none}
-.xtra{display:none;align-items:center;gap:calc(2px*var(--u))}
+.xtra{display:flex;align-items:center;gap:calc(2px*var(--u))}
 .more-wrap{display:none;position:relative}
 .menu{position:absolute;right:0;top:calc(100% + 6px);min-width:calc(190px*var(--u));background:#fff;border:1px solid #e0e0e6;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:6px;z-index:40}
 .menu button{display:flex;align-items:center;gap:10px;width:100%;height:calc(36px*var(--u));border:0;background:none;border-radius:6px;padding:0 10px;text-align:left;font-size:var(--hf)}
 .menu button:hover,.menu button:focus-visible{background:#f0f0f3}
 .menu svg{width:calc(16px*var(--u));height:calc(16px*var(--u));fill:none;stroke:#222;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* header buttons: exposed when the pane is wide, collapsed into "..." (kept on the right of Dashboard) when it is not */
-.m-all .xtra{display:flex}.m-col .more-wrap{display:block}
+.menu .mi{display:none}.menu svg{flex:none}
+.m-col .lnk,.m-col .dgrp,.m-col .cm,.m-col .xtra{display:none}.m-col .more-wrap,.m-col .menu .mi{display:block}.m-col .menu .mi{display:flex}
+.m-col .hdr .mid{visibility:hidden}
 /* compact: below 520 px the name, swap icon and "is available!" go */
 
 .bnr{position:relative;display:flex;align-items:center;justify-content:center;gap:calc(14px*var(--u));height:calc(44px*var(--u));padding:0 calc(44px*var(--u));background:linear-gradient(100deg,#e5def8 0%,#a9baff 100%);color:var(--navy);font-size:calc(12px*var(--u));font-weight:700;border-top:1px solid rgba(16,21,133,.1);border-bottom:1px solid rgba(16,21,133,.1)}
@@ -94,6 +100,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,
 #pane-n .pane{border:1px solid #e3e3e3}
 /* responsive rules last so they win over the base rules */
 .bu .s{display:none}
-@container (min-width:720px){.m-auto .xtra{display:flex}}
-@container (max-width:719.98px){.m-auto .more-wrap{display:block}}
-@container (max-width:519.98px){.hdr .nm,.hdr .sw,.hdr .avl{display:none}.hdr .mid{justify-content:flex-start}.bnr{justify-content:flex-start;gap:6px;min-height:calc(44px*var(--u));height:auto;padding:6px 8px 6px 12px}.bnr .bi{padding:0;text-align:left;white-space:normal;display:block;flex:0 1 auto}.bnr .bi:hover{background:none;text-decoration:underline}.bnr .bu{margin-left:auto;min-width:calc(68px*var(--u));padding:0 calc(10px*var(--u))}.bnr .bx{position:static;transform:none;flex:none;width:calc(18px*var(--u));height:calc(18px*var(--u))}.bnr .bu .l{display:none}.bnr .bu .s{display:inline}}
+/* collapse order, last to first: Connect domain, domain name, Comment, then the icon buttons. Dashboard always stays. */
+@container (max-width:739.98px){.m-auto .lnk{display:none}.m-auto .more-wrap{display:block}.m-auto .menu .mi1{display:flex}}
+@container (max-width:619.98px){.m-auto .dgrp{display:none}.m-auto .menu .mi2{display:flex}}
+@container (max-width:519.98px){.m-auto .cm{display:none}.m-auto .menu .mi3{display:flex}.bnr{padding:6px 12px}}
+@container (max-width:419.98px){.m-auto .xtra{display:none}.m-auto .menu .mi4,.m-auto .menu .mi5{display:flex}}
+@container (max-width:339.98px){.hdr .nm{display:none}}
+/* banner: text on one line, the button drops to its own centered line when they do not fit */
+.bnr{flex-wrap:wrap;height:auto;min-height:calc(44px*var(--u));row-gap:calc(6px*var(--u));padding-top:calc(6px*var(--u));padding-bottom:calc(6px*var(--u))}
+@container (max-width:639.98px){.bnr .bi{flex:0 0 100%;justify-content:center;text-align:center;white-space:normal;padding:0 calc(28px*var(--u))}.bnr .bu{margin:0 auto}}
+@container (max-width:419.98px){.bnr .bu{min-width:calc(68px*var(--u))}.bnr .bu .l{display:none}.bnr .bu .s{display:inline}}

@@ -60,7 +60,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,
 .menu svg{width:calc(16px*var(--u));height:calc(16px*var(--u));fill:none;stroke:#222;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* header buttons: exposed when the pane is wide, collapsed into "..." (kept on the right of Dashboard) when it is not */
 .menu .mi{display:none}.menu svg{flex:none}
-.m-col .lnk,.m-col .dgrp,.m-col .cm,.m-col .xtra{display:none}.m-col .more-wrap,.m-col .menu .mi{display:block}.m-col .menu .mi{display:flex}
+.m-col .lnk,.m-col .dgrp,.m-col .cm,.m-col .xtra,.m-col .dashb{display:none}.m-col .more-wrap,.m-col .menu .mi{display:block}.m-col .menu .mi{display:flex}
 .m-col .hdr .mid{visibility:hidden}
 /* compact: below 520 px the name, swap icon and "is available!" go */
 
@@ -100,13 +100,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,
 #pane-n .pane{border:1px solid #e3e3e3}
 /* responsive rules last so they win over the base rules */
 .bu .s{display:none}
-/* collapse order, last to first: Connect domain, domain name, Comment, then the icon buttons. Dashboard always stays. */
-@container (max-width:739.98px){.m-auto .lnk{display:none}.m-auto .more-wrap{display:block}.m-auto .menu .mi1{display:flex}}
-@container (max-width:619.98px){.m-auto .dgrp{display:none}.m-auto .menu .mi2{display:flex}}
-@container (max-width:519.98px){.m-auto .cm{display:none}.m-auto .menu .mi3{display:flex}.bnr{padding:6px 12px}}
-@container (max-width:419.98px){.m-auto .xtra{display:none}.m-auto .menu .mi4,.m-auto .menu .mi5{display:flex}}
-@container (max-width:339.98px){.hdr .nm{display:none}}
+/* collapse order, first to last: refresh + open in new tab, Dashboard, Comment, domain name, Connect domain (last to go) */
+@container (max-width:739.98px){.m-auto .xtra{display:none}.m-auto .more-wrap{display:block}.m-auto .menu .mi4,.m-auto .menu .mi5{display:flex}}
+@container (max-width:639.98px){.m-auto .dashb{display:none}.m-auto .menu .mi6{display:flex}}
+@container (max-width:539.98px){.m-auto .cm{display:none}.m-auto .menu .mi3{display:flex}.bnr{padding:6px 12px}}
+@container (max-width:439.98px){.m-auto .dgrp,.hdr .nm{display:none}.m-auto .menu .mi2{display:flex}}
+@container (max-width:339.98px){.m-auto .lnk{display:none}.m-auto .menu .mi1{display:flex}}
 /* banner: text on one line, the button drops to its own centered line when they do not fit */
 .bnr{flex-wrap:wrap;height:auto;min-height:calc(44px*var(--u));row-gap:calc(6px*var(--u));padding-top:calc(6px*var(--u));padding-bottom:calc(6px*var(--u))}
 @container (max-width:639.98px){.bnr .bi{flex:0 0 100%;justify-content:center;text-align:center;white-space:normal;padding:0 calc(28px*var(--u))}.bnr .bu{margin:0 auto}}
-@container (max-width:419.98px){.bnr .bu{min-width:calc(68px*var(--u))}.bnr .bu .l{display:none}.bnr .bu .s{display:inline}}
+@container (max-width:439.98px){.bnr .bu{min-width:calc(68px*var(--u))}.bnr .bu .l{display:none}.bnr .bu .s{display:inline}}
